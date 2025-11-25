@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURITYBUILDING | EXPERTOS EN SEGURIDAD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/Styles.css">
+   
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;700;900&display=swap" rel="stylesheet">
+<!-- Partial: menuPrincipal (solo contenido del layout, sin <html>/<head>/<body>) -->
+<div class="sidebar">
+        <div class="logo-placeholder">SECURITYBUILDING</div>
+        <nav>
+            <a href="#" class="nav-item" data-page="nosotros">
+                <div class="nav-text">NOSOTROS</div>
+            </a>
+            <a href="#" class="nav-item active" data-page="registro">
+                <div class="nav-text">REGISTRO / INICIO DE SECCION</div>
+            </a>
+            <a href="#" class="nav-item" data-page="monitoreo">
+                <div class="nav-text">MONITOREO</div>
+            </a>
+            <a href="#" class="nav-item" data-page="gestion-personal">
+                <div class="nav-text">GESTION DE PERSONAL</div>
+            </a>
+            <a href="#" class="nav-item" data-page="acceso">
+                <div class="nav-text">ACCESO DE ENTRADA/ SALIDA</div>
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        
+        <section id="nosotros" class="content-page active">
+            <h2 class="section-title-neon">NOSOTROS: EXPERTOS EN SEGURIDAD Y GESTIÓN</h2>
+            <div class="nosotros-content" style="padding: 20px 0; max-width: 800px;">
+                
+                <h3 style="color: #39ff14; margin-top: 30px;">¿De qué trata SECURITYBUILDING?</h3>
+                <p style="color: #f0f0f0; line-height: 1.6;">
+                    SECURITYBUILDING es una plataforma tecnológica de seguridad y gestión integral. Nuestra solución principal combina el monitoreo en tiempo real de activos y personal con herramientas avanzadas para la gestión de recursos humanos y el control de acceso mediante códigos QR y otros métodos modernos. Estamos enfocados en integrar la seguridad física con la gestión de datos operativos.
+                </p>
+
+                <h3 style="color: #39ff14; margin-top: 30px;">Nuestro Objetivo Principal</h3>
+                <p style="color: #f0f0f0; line-height: 1.6;">
+                    Nuestro objetivo principal es doble: garantizar la seguridad absoluta de las instalaciones y optimizar la eficiencia operativa. Buscamos proporcionar un entorno de trabajo tranquilo y controlado, minimizando riesgos y asegurando que cada recurso humano y cada activo sean rastreados y gestionados de forma transparente y eficiente.
+                </p>
+
+                <h3 style="color: #39ff14; margin-top: 30px;">¿Por qué nos dedicamos a esto?</h3>
+                <p style="color: #f0f0f0; line-height: 1.6;">
+                    Creemos firmemente que la prevención y la vigilancia inteligente son pilares fundamentales para el éxito en el mundo moderno. En un entorno empresarial cada vez más complejo, dedicamos nuestro esfuerzo a empoderar a nuestros clientes con información precisa y en tiempo real, permitiéndoles tomar decisiones de seguridad proactivas y brindando la tranquilidad de saber que su infraestructura y su personal están protegidos.
+                </p>
+            </div>
+        </section>
+
+        <section id="registro" class="content-page hidden">
+            <div class="registro-container">
+                <div class="form-section">
+                    <h2 class="section-title-neon">REGISTRO / INICIO DE SECCION</h2>
+                    <!-- En la sección de registro -->
+<div class="form-wrapper">
+    <form class="registro-form" id="formRegistro">
+        <div class="input-group">
+            <label for="nombre-registro" class="neon-label">NOMBRE</label>
+            <input type="text" id="nombre-registro" name="nombre" placeholder="NOMBRE" required>
+        </div>
+        <div class="input-group">
+            <label for="apellidos-registro" class="neon-label">APELLIDOS</label>
+            <input type="text" id="apellidos-registro" name="apellidos" placeholder="APELLIDOS" required>
+        </div>
+        <div class="input-group">
+            <label for="area-registro" class="neon-label">AREA</label>
+            <input type="text" id="area-registro" name="area" placeholder="AREA" required>
+        </div>
+        <div class="input-group">
+            <label for="password-registro" class="neon-label">CONTRASEÑA</label>
+            <input type="password" id="password-registro" name="password" placeholder="CONTRASEÑA" required>
+        </div>
+        <div class="input-group">
+            <label for="foto-registro" class="neon-label">FOTO DE PERFIL</label>
+            <input type="file" id="foto-registro" name="foto" accept="image/*" class="file-input">
+            <div class="preview-container" id="preview-container" style="display: none;">
+                <img id="foto-preview" class="foto-preview" alt="Vista previa">
+            </div>
+        </div>
+    </form>
+    <div class="qr-button-wrapper">
+        <div class="qr-section">
+            <div class="qr-placeholder" id="qr-placeholder">
+                <p>QR</p>
+            </div>
+            <button class="neon-button download-button" id="downloadQR">DESCARGAR</button>
+        </div>
+        <button type="submit" form="formRegistro" class="neon-button button-submit">AGREGAR EMPLEADO</button>
+    </div>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="monitoreo" class="content-page hidden">
+            <div class="monitoreo-header">
+                <h2 class="monitoreo-title">MONITOREO</h2>
+            </div>
+            <div class="monitoreo-table-container">
+                <table class="table table-dark table-hover" id="tablaMonitoreo">
+                    <thead>
+                        <tr>
+                            <th>NOMBRE</th>
+                            <th>ÁREA</th>
+                            <th>HORA/LLEGADA</th>
+                            <th>HORA/SALIDA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTablaMonitoreo">
+                        <!-- Los registros se mostrarán aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="gestion-personal" class="content-page hidden">
+    <div class="container mt-4">
+        <h2 class="section-title-neon mb-3">GESTIÓN DE PERSONAL</h2>
+        <div class="scrollable-table-container">
+            <table class="table table-dark table-hover" id="tablaPersonal">
+                <thead>
+                    <tr>
+                        <th>NOMBRE</th>
+                        <th>APELLIDOS</th>
+                        <th>ÁREA</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTablaPersonal">
+                    <!-- Los registros se mostrarán aquí -->
+                </tbody>
+            </table>
+        </div>
+        <!-- Modal QR -->
+        <div id="modalQR" class="modal" tabindex="-1" style="display:none;">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content bg-dark text-light">
+                    <div class="modal-header">
+                        <h5 class="modal-title">QR del Empleado</h5>
+                        <button type="button" class="btn-close btn-close-white" onclick="cerrarModalQR()"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div id="qr-modal-placeholder"></div>
+                        <input type="file" id="inputQRFile" accept="image/*" style="display:none;">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-info" id="editarQRModal">Editar/Subir QR</button>
+                        <button type="button" class="btn btn-success" id="descargarQRModal">Descargar QR</button>
+                        <button type="button" class="btn btn-secondary" onclick="cerrarModalQR()">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal para editar foto -->
+        <div id="modalEditarFoto" class="modal" tabindex="-1" style="display:none;">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content bg-dark text-light">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Cambiar Foto de Perfil</h5>
+                        <button type="button" class="btn-close btn-close-white" onclick="cerrarModalFoto()"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div class="foto-actual-container mb-3">
+                            <h6>Foto Actual:</h6>
+                            <div id="foto-actual-placeholder"></div>
+                        </div>
+                        <div class="nueva-foto-container">
+                            <h6>Nueva Foto:</h6>
+                            <input type="file" id="inputNuevaFoto" accept="image/*" class="file-input mb-2">
+                            <div id="preview-nueva-foto" style="display: none;">
+                                <img id="nueva-foto-preview" class="foto-preview-modal" alt="Nueva foto">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" id="guardarNuevaFoto">Guardar Cambios</button>
+                        <button type="button" class="btn btn-danger" id="eliminarFoto">Eliminar Foto</button>
+                        <button type="button" class="btn btn-secondary" onclick="cerrarModalFoto()">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="acceso" class="content-page hidden">
+    <div class="container mt-4">
+        <h2 class="section-title-neon mb-3">ACCESO DE ENTRADA / SALIDA</h2>
+        <div class="scrollable-table-container">
+            <table class="table table-dark table-hover" id="tablaAcceso">
+                <thead>
+                    <tr>
+                        <th>NOMBRE</th>
+                        <th>APELLIDOS</th>
+                        <th>ÁREA</th>
+                        <th>ENTRADA</th>
+                        <th>SALIDA</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTablaAcceso">
+                    <!-- Los registros se mostrarán aquí -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Modal para solicitar contraseña de acceso -->
+    <div id="modalAcceso" class="modal" tabindex="-1" style="display:none;">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloAcceso">Acceso de Entrada</h5>
+                    <button type="button" class="btn-close btn-close-white" onclick="cerrarModalAcceso()"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="passwordAcceso" class="form-label">Ingresa tu contraseña:</label>
+                        <input type="password" class="form-control" id="passwordAcceso" placeholder="Contraseña">
+                    </div>
+                    <div id="infoEmpleadoAcceso"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="confirmarAcceso">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModalAcceso()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    </div>
+
+    <script>
+        // Lógica simple para cambiar de sección con los botones de la barra lateral
+        document.addEventListener('DOMContentLoaded', () => {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('.content-page');
+
+            // Encuentra la página que debe estar activa al inicio. Si no se define, se activa la primera.
+            let initialActivePage = document.querySelector('.nav-item.active')?.getAttribute('data-page');
+
+            // Si hay un 'active' inicial, asegúrate de que solo esa página se muestre.
+            if (initialActivePage) {
+                pages.forEach(page => page.classList.add('hidden'));
+                document.getElementById(initialActivePage)?.classList.remove('hidden');
+            } else {
+                 // Si no hay active en el HTML, activamos 'nosotros' (o la que se desee)
+                 document.getElementById('nosotros').classList.remove('hidden');
+                 document.querySelector('.nav-item[data-page="nosotros"]').classList.add('active');
+            }
+
+
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetPage = item.getAttribute('data-page');
+
+                    if (targetPage) {
+                        // Ocultar todas las páginas
+                        pages.forEach(page => page.classList.add('hidden'));
+                        
+                        // Remover 'active' de todos los items
+                        navItems.forEach(nav => nav.classList.remove('active'));
+
+                        // Mostrar la página objetivo y marcar el item como activo
+                        document.getElementById(targetPage).classList.remove('hidden');
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script>
+        // Bandera para evitar que se agreguen listeners múltiples veces
+        let formularioRegistroYaInicializado = false;
+        let enviandoRegistro = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Gestión de registros ---
+            if (formularioRegistroYaInicializado) return;
+            
+            const formRegistro = document.getElementById('formRegistro');
+            if (!formRegistro) return; // Si no existe el formulario, salir
+            
+            // Verificar si ya tiene el listener (revisar si tiene la propiedad data-listener)
+            if (formRegistro.hasAttribute('data-listener-added')) {
+                console.log('Formulario ya tiene listener agregado');
+                return;
+            }
+            
+            // Marcar que ya tiene listener
+            formRegistro.setAttribute('data-listener-added', 'true');
+            formularioRegistroYaInicializado = true;
+            
+            const qrPlaceholder = document.getElementById('qr-placeholder');
+            const downloadBtn = document.getElementById('downloadQR');
+            let empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+            let lastQRDataURL = '';
+
+            formRegistro.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Prevenir envío duplicado
+                if (enviandoRegistro) {
+                    console.log('Registro ya está siendo enviado');
+                    return;
+                }
+                enviandoRegistro = true;
+                
+                const nombre = document.getElementById('nombre-registro').value.trim();
+                const apellidos = document.getElementById('apellidos-registro').value.trim();
+                const area = document.getElementById('area-registro').value.trim();
+                const password = document.getElementById('password-registro').value.trim();
+                const fotoInput = document.getElementById('foto-registro');
+
+                // Validar que todos los campos estén completos
+                if (!nombre || !apellidos || !area || !password) {
+                    alert('Por favor completa todos los campos');
+                    enviandoRegistro = false;
+                    return;
+                }
+
+                // Generar id único
+                const id = Date.now();
+                
+                // Procesar foto si existe
+                let fotoBase64 = null;
+                if (fotoInput.files[0]) {
+                    const reader = new FileReader();
+                    fotoBase64 = await new Promise((resolve) => {
+                        reader.onload = (e) => resolve(e.target.result);
+                        reader.readAsDataURL(fotoInput.files[0]);
+                    });
+                }
+
+                console.log('Enviando datos:', { id, nombre, apellidos, area, password, foto: fotoBase64 ? 'Incluida' : 'No incluida' });
+
+                // Guardar registro en MongoDB Atlas vía backend
+                try {
+                    const response = await fetch('/api/empleados', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id, nombre, apellidos, area, password, foto: fotoBase64 })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Error al guardar');
+                    }
+                    
+                    console.log('Registro guardado exitosamente en MongoDB Atlas:', data);
+                    alert('¡Empleado registrado exitosamente!');
+                    
+                    // Guardar también en localStorage
+                    const nuevoEmpleado = { id, nombre, apellidos, area, password, foto: fotoBase64 };
+                    empleados.push(nuevoEmpleado);
+                    localStorage.setItem('empleados', JSON.stringify(empleados));
+                    actualizarTablaPersonal();
+                } catch (err) {
+                    console.error('Error al guardar el registro:', err);
+                    alert('Error al guardar el registro: ' + err.message);
+                    enviandoRegistro = false;
+                    return;
+                }
+
+                // Generar URL para QR usando el id del registro
+                const qrUrl = `https://www.the-qrcode-generator.com/?id=${_id}`;
+
+                // Mostrar el QR en pantalla
+                qrPlaceholder.innerHTML = '';
+                QRCode.toDataURL(qrUrl, { width: 200, margin: 2 }, function (err, url) {
+                    if (!err) {
+                        const img = document.createElement('img');
+                        img.src = url;
+                        img.alt = 'QR';
+                        img.style.width = '200px';
+                        img.style.height = '200px';
+                        qrPlaceholder.appendChild(img);
+                        lastQRDataURL = url;
+                        downloadBtn.style.display = 'inline-block';
+                    }
+                });
+
+                formRegistro.reset();
+                previewContainer.style.display = 'none';
+                enviandoRegistro = false;
+            });
+
+            downloadBtn.addEventListener('click', function() {
+                if (lastQRDataURL) {
+                    const a = document.createElement('a');
+                    a.href = lastQRDataURL;
+                    a.download = 'qr-empleado.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            });
+
+            function actualizarTablaPersonal() {
+                const tbody = document.getElementById('cuerpoTablaPersonal');
+                if (!tbody) return;
+                // Siempre obtener los registros más actualizados de localStorage
+                empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+                tbody.innerHTML = '';
+                empleados.forEach(empleado => {
+                    const tr = document.createElement('tr');
+                    const fotoCell = empleado.foto ? 
+                        `<img src="${empleado.foto}" class="foto-perfil-tabla" alt="Foto de perfil">` :
+                        '<span class="sin-foto">Sin foto</span>';
+                    
+                    tr.innerHTML = `
+                        <td>${fotoCell}</td>
+                        <td>${empleado.nombre}</td>
+                        <td>${empleado.apellidos}</td>
+                        <td>${empleado.area}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="editarEmpleado('${empleado.id}')">Editar</button>
+                            <button class="btn btn-sm btn-warning" onclick="editarFoto('${empleado.id}')">Cambiar Foto</button>
+                            <button class="btn btn-sm btn-danger" onclick="eliminarEmpleado('${empleado.id}')">Eliminar</button>
+                            <button class="btn btn-sm btn-info" onclick="verQR('${empleado.id}')">Ver QR</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            window.editarEmpleado = async function(id) {
+                console.log('Editando empleado con ID:', id);
+                let empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+                console.log('Empleados disponibles:', empleados);
+                
+                // Usar comparación flexible para IDs (== en lugar de ===)
+                const empleado = empleados.find(emp => emp.id == id);
+                console.log('Empleado encontrado:', empleado);
+                
+                if (empleado) {
+                    // Mostrar información actual incluyendo foto
+                    let infoActual = `INFORMACIÓN ACTUAL:\n`;
+                    infoActual += `Nombre: ${empleado.nombre}\n`;
+                    infoActual += `Apellidos: ${empleado.apellidos}\n`;
+                    infoActual += `Área: ${empleado.area}\n`;
+                    infoActual += `Foto: ${empleado.foto ? 'Sí tiene foto' : 'Sin foto'}\n\n`;
+                    
+                    const nuevoNombre = prompt(infoActual + 'Nuevo nombre:', empleado.nombre);
+                    
+                    // Verificar si el usuario canceló
+                    if (nuevoNombre === null) {
+                        console.log('Edición cancelada por el usuario');
+                        return;
+                    }
+                    
+                    const nuevosApellidos = prompt('Nuevos apellidos:', empleado.apellidos);
+                    if (nuevosApellidos === null) return;
+                    
+                    const nuevaArea = prompt('Nueva área:', empleado.area);
+                    if (nuevaArea === null) return;
+                    
+                    // Validar que los campos no estén vacíos
+                    if (!nuevoNombre.trim() || !nuevosApellidos.trim() || !nuevaArea.trim()) {
+                        alert('Todos los campos son obligatorios');
+                        return;
+                    }
+                    
+                    try {
+                        console.log('Enviando actualización para ID:', id);
+                        const response = await fetch(`/api/empleados/${id}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ 
+                                nombre: nuevoNombre.trim(), 
+                                apellidos: nuevosApellidos.trim(), 
+                                area: nuevaArea.trim(),
+                                foto: empleado.foto // Mantener la foto actual
+                            })
+                        });
+                        
+                        const data = await response.json();
+                        console.log('Respuesta del servidor:', data);
+                        
+                        if (!response.ok) {
+                            throw new Error(data.error || 'Error al actualizar');
+                        }
+                        
+                        console.log('Empleado actualizado en MongoDB Atlas:', data);
+                        alert('¡Empleado actualizado exitosamente!');
+                        
+                        // Actualizar en localStorage
+                        empleado.nombre = nuevoNombre.trim();
+                        empleado.apellidos = nuevosApellidos.trim();
+                        empleado.area = nuevaArea.trim();
+                        localStorage.setItem('empleados', JSON.stringify(empleados));
+                        actualizarTablaPersonal();
+                    } catch (err) {
+                        console.error('Error al actualizar el empleado:', err);
+                        alert('Error al actualizar el empleado: ' + err.message);
+                    }
+                } else {
+                    console.error('No se encontró empleado con ID:', id);
+                    alert('No se encontró el empleado');
+                }
+            };
+
+            window.eliminarEmpleado = async function(id) {
+                // Prevenir eliminación múltiple
+                if (window.eliminandoEmpleadoId == id) {
+                    console.log('Empleado ya está siendo eliminado');
+                    return;
+                }
+                window.eliminandoEmpleadoId = id;
+                
+                let empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+                if (confirm('¿Está seguro de eliminar este empleado?')) {
+                    try {
+                        const response = await fetch(`/api/empleados/${id}`, {
+                            method: 'DELETE',
+                            headers: { 'Content-Type': 'application/json' }
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (!response.ok) {
+                            throw new Error(data.error || 'Error al eliminar');
+                        }
+                        
+                        console.log('Empleado eliminado de MongoDB Atlas:', data);
+                        alert('¡Empleado eliminado exitosamente!');
+                        
+                        // Eliminar de localStorage usando comparación flexible
+                        empleados = empleados.filter(emp => emp.id != id);
+                        localStorage.setItem('empleados', JSON.stringify(empleados));
+                        actualizarTablaPersonal();
+                    } catch (err) {
+                        console.error('Error al eliminar el empleado:', err);
+                        alert('Error al eliminar el empleado: ' + err.message);
+                    }
+                }
+                window.eliminandoEmpleadoId = null;
+            };
+
+            let lastQRModalDataURL = '';
+            let qrEmpleadoEditandoId = null;
+
+            window.verQR = function(id) {
+                const empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+                const empleado = empleados.find(emp => emp.id === id);
+                if (!empleado) return;
+                qrEmpleadoEditandoId = id;
+                const qrModalPlaceholder = document.getElementById('qr-modal-placeholder');
+                qrModalPlaceholder.innerHTML = '';
+
+                // Verificar si hay un QR personalizado guardado
+                const qrPersonalizados = JSON.parse(localStorage.getItem('qrPersonalizados') || '{}');
+                if (qrPersonalizados[id]) {
+                    const img = document.createElement('img');
+                    img.src = qrPersonalizados[id];
+                    img.alt = 'QR personalizado';
+                    img.style.width = '200px';
+                    img.style.height = '200px';
+                    qrModalPlaceholder.appendChild(img);
+                    lastQRModalDataURL = qrPersonalizados[id];
+                } else {
+                    const qrUrl = `https://www.the-qrcode-generator.com/?id=${empleado.id}`;
+                    QRCode.toDataURL(qrUrl, { width: 200, margin: 2 }, function (err, url) {
+                        if (!err) {
+                            const img = document.createElement('img');
+                            img.src = url;
+                            img.alt = 'QR';
+                            img.style.width = '200px';
+                            img.style.height = '200px';
+                            qrModalPlaceholder.appendChild(img);
+                            lastQRModalDataURL = url;
+                        }
+                    });
+                }
+                document.getElementById('modalQR').style.display = 'block';
+            };
+
+            window.cerrarModalQR = function() {
+                document.getElementById('modalQR').style.display = 'none';
+                document.getElementById('qr-modal-placeholder').innerHTML = '';
+                qrEmpleadoEditandoId = null;
+            };
+            
+            window.cerrarModalFoto = function() {
+                document.getElementById('modalEditarFoto').style.display = 'none';
+            };
+
+            // Función para editar foto
+            window.editarFoto = function(id) {
+                let empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+                const empleado = empleados.find(emp => emp.id == id);
+                if (empleado) {
+                    // Mostrar foto actual
+                    const fotoActualPlaceholder = document.getElementById('foto-actual-placeholder');
+                    if (empleado.foto) {
+                        fotoActualPlaceholder.innerHTML = `<img src="${empleado.foto}" class="foto-preview-modal" alt="Foto actual">`;
+                    } else {
+                        fotoActualPlaceholder.innerHTML = '<span class="sin-foto">Sin foto actual</span>';
+                    }
+                    
+                    // Limpiar preview de nueva foto
+                    document.getElementById('inputNuevaFoto').value = '';
+                    document.getElementById('preview-nueva-foto').style.display = 'none';
+                    
+                    // Configurar evento para preview de nueva foto
+                    const inputNuevaFoto = document.getElementById('inputNuevaFoto');
+                    inputNuevaFoto.onchange = function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                document.getElementById('nueva-foto-preview').src = e.target.result;
+                                document.getElementById('preview-nueva-foto').style.display = 'block';
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            document.getElementById('preview-nueva-foto').style.display = 'none';
+                        }
+                    };
+                    
+                    // Configurar botón guardar
+                    document.getElementById('guardarNuevaFoto').onclick = async function() {
+                        const file = inputNuevaFoto.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = async function(e) {
+                                const nuevaFoto = e.target.result;
+                                
+                                try {
+                                    // Actualizar en MongoDB Atlas
+                                    const response = await fetch(`/api/empleados/${id}`, {
+                                        method: 'PUT',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ 
+                                            nombre: empleado.nombre,
+                                            apellidos: empleado.apellidos,
+                                            area: empleado.area,
+                                            foto: nuevaFoto
+                                        })
+                                    });
+                                    
+                                    if (response.ok) {
+                                        // Actualizar en localStorage
+                                        empleado.foto = nuevaFoto;
+                                        localStorage.setItem('empleados', JSON.stringify(empleados));
+                                        
+                                        console.log('Foto actualizada para empleado:', empleado.nombre);
+                                        alert('Foto actualizada exitosamente');
+                                        actualizarTablaPersonal();
+                                        cerrarModalFoto();
+                                    } else {
+                                        const errorData = await response.json();
+                                        alert('Error al actualizar la foto: ' + (errorData.error || 'Error desconocido'));
+                                    }
+                                } catch (err) {
+                                    console.error('Error:', err);
+                                    alert('Error al actualizar la foto: ' + err.message);
+                                }
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            alert('Por favor selecciona una nueva foto');
+                        }
+                    };
+                    
+                    // Configurar botón eliminar foto
+                    document.getElementById('eliminarFoto').onclick = async function() {
+                        if (confirm('¿Estás seguro de que quieres eliminar la foto de perfil?')) {
+                            try {
+                                // Actualizar en MongoDB Atlas
+                                const response = await fetch(`/api/empleados/${id}`, {
+                                    method: 'PUT',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ 
+                                        nombre: empleado.nombre,
+                                        apellidos: empleado.apellidos,
+                                        area: empleado.area,
+                                        foto: null
+                                    })
+                                });
+                                
+                                if (response.ok) {
+                                    // Actualizar en localStorage
+                                    empleado.foto = null;
+                                    localStorage.setItem('empleados', JSON.stringify(empleados));
+                                    
+                                    console.log('Foto eliminada para empleado:', empleado.nombre);
+                                    alert('Foto eliminada exitosamente');
+                                    actualizarTablaPersonal();
+                                    cerrarModalFoto();
+                                } else {
+                                    const errorData = await response.json();
+                                    alert('Error al eliminar la foto: ' + (errorData.error || 'Error desconocido'));
+                                }
+                            } catch (err) {
+                                console.error('Error:', err);
+                                alert('Error al eliminar la foto: ' + err.message);
+                            }
+                        }
+                    };
+                    
+                    document.getElementById('modalEditarFoto').style.display = 'block';
+                }
+            };
+
+            document.getElementById('descargarQRModal').addEventListener('click', function() {
+                if (lastQRModalDataURL) {
+                    const a = document.createElement('a');
+                    a.href = lastQRModalDataURL;
+                    a.download = 'qr-empleado.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            });
+
+            document.getElementById('editarQRModal').addEventListener('click', function() {
+                document.getElementById('inputQRFile').click();
+            });
+
+            document.getElementById('inputQRFile').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const dataURL = evt.target.result;
+                    // Guardar el QR personalizado en localStorage
+                    let qrPersonalizados = JSON.parse(localStorage.getItem('qrPersonalizados') || '{}');
+                    qrPersonalizados[qrEmpleadoEditandoId] = dataURL;
+                    localStorage.setItem('qrPersonalizados', JSON.stringify(qrPersonalizados));
+                    // Mostrar el nuevo QR
+                    const qrModalPlaceholder = document.getElementById('qr-modal-placeholder');
+                    qrModalPlaceholder.innerHTML = '';
+                    const img = document.createElement('img');
+                    img.src = dataURL;
+                    img.alt = 'QR personalizado';
+                    img.style.width = '200px';
+                    img.style.height = '200px';
+                    qrModalPlaceholder.appendChild(img);
+                    lastQRModalDataURL = dataURL;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Mostrar tabla al cargar y cada vez que se navega a gestión de personal
+            actualizarTablaPersonal();
+
+            // Si navegas a gestión-personal, actualiza la tabla
+            document.querySelector('[data-page="gestion-personal"]').addEventListener('click', () => {
+                actualizarTablaPersonal();
+            });
+        });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Acceso de entrada/salida ---
+        function actualizarTablaAcceso() {
+            const tbody = document.getElementById('cuerpoTablaAcceso');
+            if (!tbody) return;
+            let empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+            let accesos = JSON.parse(localStorage.getItem('accesos')) || {};
+            tbody.innerHTML = '';
+            
+            empleados.forEach(empleado => {
+                const acceso = accesos[empleado.id] || { entrada: '', salida: '', fechaEntrada: '' };
+                
+                // Verificar si han pasado 24 horas desde la última entrada
+                const ahora = new Date();
+                const fechaEntrada = acceso.fechaEntrada ? new Date(acceso.fechaEntrada) : null;
+                const han24Horas = fechaEntrada ? (ahora - fechaEntrada) >= (24 * 60 * 60 * 1000) : false;
+                
+                // Si han pasado 24 horas, limpiar registros
+                if (han24Horas) {
+                    acceso.entrada = '';
+                    acceso.salida = '';
+                    acceso.fechaEntrada = '';
+                    accesos[empleado.id] = acceso;
+                    localStorage.setItem('accesos', JSON.stringify(accesos));
+                }
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${empleado.nombre}</td>
+                    <td>${empleado.apellidos}</td>
+                    <td>${empleado.area}</td>
+                    <td>
+                        <button class="btn btn-sm btn-success" onclick="solicitarAcceso(${empleado.id}, 'entrada')">Entrada</button>
+                        <span style="margin-left:8px;">${acceso.entrada ? acceso.entrada : ''}</span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="solicitarAcceso(${empleado.id}, 'salida')">Salida</button>
+                        <span style="margin-left:8px;">${acceso.salida ? acceso.salida : ''}</span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="verEstadoAcceso(${empleado.id})">Ver Estado</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Variables para control de acceso
+        let empleadoAccesoActual = null;
+        let tipoAccesoActual = null;
+        
+        window.solicitarAcceso = function(id, tipo) {
+            let empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+            const empleado = empleados.find(emp => emp.id == id);
+            if (empleado) {
+                empleadoAccesoActual = empleado;
+                tipoAccesoActual = tipo;
+                
+                document.getElementById('tituloAcceso').textContent = 
+                    tipo === 'entrada' ? 'Acceso de Entrada' : 'Acceso de Salida';
+                
+                document.getElementById('infoEmpleadoAcceso').innerHTML = `
+                    <p><strong>Empleado:</strong> ${empleado.nombre} ${empleado.apellidos}</p>
+                    <p><strong>Área:</strong> ${empleado.area}</p>
+                `;
+                
+                document.getElementById('passwordAcceso').value = '';
+                document.getElementById('passwordAcceso').focus();
+                document.getElementById('modalAcceso').style.display = 'block';
+            }
+        };
+        
+        window.cerrarModalAcceso = function() {
+            document.getElementById('modalAcceso').style.display = 'none';
+            empleadoAccesoActual = null;
+            tipoAccesoActual = null;
+        };
+        
+        window.confirmarAcceso = function() {
+            const passwordIngresada = document.getElementById('passwordAcceso').value;
+            
+            if (!passwordIngresada) {
+                alert('Por favor ingresa tu contraseña');
+                return;
+            }
+            
+            if (passwordIngresada !== empleadoAccesoActual.password) {
+                alert('Contraseña incorrecta');
+                document.getElementById('passwordAcceso').value = '';
+                return;
+            }
+            
+            // Contraseña correcta, proceder con el registro
+            if (tipoAccesoActual === 'entrada') {
+                marcarEntrada(empleadoAccesoActual.id);
+            } else {
+                marcarSalida(empleadoAccesoActual.id);
+            }
+            
+            cerrarModalAcceso();
+        };
+        
+        window.verEstadoAcceso = function(id) {
+            const accesos = JSON.parse(localStorage.getItem('accesos')) || {};
+            const acceso = accesos[id] || { entrada: '', salida: '', fechaEntrada: '' };
+            const empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+            const empleado = empleados.find(emp => emp.id == id);
+            
+            let estado = `Estado de acceso para ${empleado.nombre} ${empleado.apellidos}:\n\n`;
+            estado += `Última entrada: ${acceso.entrada || 'No registrada'}\n`;
+            estado += `Última salida: ${acceso.salida || 'No registrada'}\n`;
+            
+            if (acceso.fechaEntrada) {
+                const fechaEntrada = new Date(acceso.fechaEntrada);
+                const ahora = new Date();
+                const tiempoTranscurrido = Math.floor((ahora - fechaEntrada) / (1000 * 60 * 60));
+                estado += `Tiempo desde entrada: ${tiempoTranscurrido} horas\n`;
+                
+                const tiempoRestante = 24 - tiempoTranscurrido;
+                if (tiempoRestante > 0) {
+                    estado += `Tiempo hasta renovación: ${tiempoRestante} horas`;
+                } else {
+                    estado += 'El registro se renovará en la próxima actualización';
+                }
+            }
+            
+            alert(estado);
+        };
+        
+        window.marcarEntrada = function(id) {
+            let accesos = JSON.parse(localStorage.getItem('accesos')) || {};
+            const ahora = new Date();
+            const horaEntrada = ahora.toLocaleString('es-ES');
+            
+            if (!accesos[id]) {
+                accesos[id] = { entrada: '', salida: '', fechaEntrada: '' };
+            }
+            
+            accesos[id].entrada = horaEntrada;
+            accesos[id].fechaEntrada = ahora.toISOString(); // Guardar fecha completa para cálculos
+            localStorage.setItem('accesos', JSON.stringify(accesos));
+            actualizarTablaAcceso();
+            alert('Entrada registrada: ' + horaEntrada);
+        };
+        
+        window.marcarSalida = function(id) {
+            let accesos = JSON.parse(localStorage.getItem('accesos')) || {};
+            const ahora = new Date();
+            const horaSalida = ahora.toLocaleString('es-ES');
+            
+            if (!accesos[id]) {
+                accesos[id] = { entrada: '', salida: '', fechaEntrada: '' };
+            }
+            
+            accesos[id].salida = horaSalida;
+            localStorage.setItem('accesos', JSON.stringify(accesos));
+            actualizarTablaAcceso();
+            alert('Salida registrada: ' + horaSalida);
+        };
+
+        // Mostrar tabla al cargar y cada vez que se navega a acceso
+        actualizarTablaAcceso();
+        
+        // Event listeners para el modal de acceso
+        document.getElementById('confirmarAcceso').addEventListener('click', confirmarAcceso);
+        
+        // Permitir confirmar con Enter en el campo de contraseña
+        document.getElementById('passwordAcceso').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                confirmarAcceso();
+            }
+        });
+        document.querySelector('.nav-item .nav-text:contains("ACCESO DE ENTRADA/ SALIDA"),[data-page="acceso"]').addEventListener('click', () => {
+            actualizarTablaAcceso();
+        });
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Monitoreo ---
+        function actualizarTablaMonitoreo() {
+            const tbody = document.getElementById('cuerpoTablaMonitoreo');
+            if (!tbody) return;
+            let empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+            let accesos = JSON.parse(localStorage.getItem('accesos')) || {};
+            tbody.innerHTML = '';
+            empleados.forEach(empleado => {
+                const acceso = accesos[empleado.id] || {};
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${empleado.nombre}</td>
+                    <td>${empleado.area}</td>
+                    <td>${acceso.entrada ? acceso.entrada : '-'}</td>
+                    <td>${acceso.salida ? acceso.salida : '-'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Mostrar tabla al cargar y cada vez que se navega a monitoreo
+        actualizarTablaMonitoreo();
+        document.querySelector('[data-page="monitoreo"]').addEventListener('click', () => {
+            actualizarTablaMonitoreo();
+        });
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<style>
+    /* ...existing code... */
+    #modalQR {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.7);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #modalQR .modal-dialog {
+        max-width: 350px;
+    }
+</style>
